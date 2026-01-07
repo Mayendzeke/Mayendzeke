@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayanda Zwane | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --main: #2c3e50; --gold: #d4af37; --accent: #3498db; --bg: #f8f9fa; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--bg); color: #333; scroll-behavior: smooth; }
+        
+        /* Interactive Header */
+        header { 
+            height: 60vh; 
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), 
+                        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80'); /* Professional Cityscape */
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center;
+        }
+
+        /* Profile Image Illustration */
+        .profile-img {
+            width: 150px; height: 150px; border-radius: 50%; border: 5px solid var(--gold);
+            background: #fff url('https://api.dicebear.com/7.x/avataaars/svg?seed=Ayanda') no-repeat center; /* Cool Avatar */
+            margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .container { max-width: 1100px; margin: -50px auto 50px auto; padding: 0 20px; }
+        
+        /* Cards Section */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { 
+            background: white; padding: 30px; border-radius: 15px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s; 
+        }
+        .card:hover { transform: translateY(-10px); border-bottom: 4px solid var(--gold); }
+        .icon { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+
+        /* Tech Section Animation */
+        .tech-stack { background: var(--main); color: white; padding: 50px 0; text-align: center; border-radius: 15px; margin-top: 40px; }
+        .bar-container { max-width: 600px; margin: auto; padding: 20px; }
+        .bar { background: #444; height: 10px; border-radius: 5px; margin-bottom: 20px; position: relative; }
+        .progress { background: var(--gold); height: 100%; border-radius: 5px; transition: width 2s; }
+
+        footer { text-align: center; padding: 40px; color: #888; }
+        .contact-btn { 
+            background: var(--gold); color: white; padding: 15px 35px; 
+            text-decoration: none; border-radius: 30px; font-weight: 600;
+            display: inline-block; margin-top: 20px; transition: 0.3s;
+        }
+        .contact-btn:hover { background: #b8962d; box-shadow: 0 5px 15px rgba(212,175,55,0.4); }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="profile-img"></div>
+    <h1>AYANDA ZWANE</h1>
+    <p>BBA Graduate • Entrepreneur • Python Developer in Progress</p>
+</header>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card">
+            <span class="icon">🍹</span>
+            <h3>Street Vibes founder</h3>
+            [cite_start]<p>Founder of a mobile cocktail and milkshake business[cite: 23]. [cite_start]Expert in branding, customer engagement, and operational management[cite: 25, 26].</p>
+        </div>
+
+        <div class="card">
+            <span class="icon">🌏</span>
+            <h3>Global Experience</h3>
+            [cite_start]<p>Lived and worked in **Taiwan** for 4 years[cite: 51]. [cite_start]Specialized in cross-cultural communication and international education[cite: 6, 63].</p>
+        </div>
+
+        <div class="card">
+            <span class="icon">📊</span>
+            <h3>Operational Excellence</h3>
+            [cite_start]<p>Proven administrator at **The Wine Boutique**[cite: 29]. Skilled in workflow coordination, document management, and scheduling.</p>
+        </div>
+    </div>
+
+    <section class="tech-stack">
+        <h2>Tech & Digital Capability</h2>
+        <p>Actively applying Python and AI to real-world business solutions.</p>
+        <div class="bar-container">
+            <p>Web Development (HTML/CSS)</p>
+            <div class="bar"><div class="progress" style="width: 85%;"></div></div>
+            <p>Graphic Design (Canva)</p>
+            <div class="bar"><div class="progress" style="width: 90%;"></div></div>
+            <p>Python & API Utilization</p>
+            <div class="bar"><div class="progress" style="width: 60%;"></div></div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Let's Connect</h2>
+        [cite_start]<p>Currently available for employment, training, and postgraduate opportunities[cite: 64].</p>
+        [cite_start]<p>📍 Ezulwini, Eswatini [cite: 2]</p>
+        <a href="mailto:ayandaagustozwane@gmail.com" class="contact-btn">Email Me Today</a>
+        <p style="margin-top:20px;">📞 +268 7824 0679 | [cite_start]+268 7994 0955 [cite: 3]</p>
+    </footer>
+</div>
+
+</body>
+</html>
