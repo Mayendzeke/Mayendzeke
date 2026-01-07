@@ -38,9 +38,7 @@ nav {
   padding: 2rem 0;
   border-bottom: 1px solid #1a1a1a;
 }
-
 nav .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: 1px; }
-
 .social-links a {
   color: var(--text);
   text-decoration: none;
@@ -49,7 +47,6 @@ nav .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: 1px; }
   font-size: 0.9rem;
   transition: 0.3s;
 }
-
 .social-links a:hover { color: var(--accent); opacity: 1; }
 
 /* HERO */
@@ -89,6 +86,7 @@ h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; margin-bottom: 1rem; }
   border-radius: 16px;
   border: 1px solid #1a1a1a;
   transition: transform 0.3s ease, border-color 0.3s ease;
+  cursor: pointer;
 }
 
 .card:hover { 
@@ -98,6 +96,7 @@ h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; margin-bottom: 1rem; }
 
 .card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
 .card p { color: var(--dim); font-size: 0.95rem; }
+
 .project-tag {
   display: inline-block;
   background: #1e1e1e;
@@ -109,6 +108,13 @@ h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; margin-bottom: 1rem; }
   border: 1px solid #333;
   margin-top: 10px;
 }
+
+/* INTERACTIVE ACCORDION FOR EXPERIENCE & PROJECTS */
+.accordion { background: var(--card); border-radius: 12px; border: 1px solid #1a1a1a; margin-bottom: 1rem; }
+.accordion-header { padding: 1rem 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.accordion-header:hover { background: #1a1a1a; }
+.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 1.5rem; }
+.accordion-content p { padding: 1rem 0; color: var(--dim); }
 
 /* CONTACT SECTION */
 .contact-box {
@@ -165,7 +171,8 @@ footer {
     <span class="hero-label">Business & Tech Innovator</span>
     <h1>AYANDA ZWANE</h1>
     <p class="hero-desc">
-      BBA Specialist & Entrepreneur bridging <strong>Business Operations</strong> with <strong>AI-Powered Automation</strong>.
+      BBA Specialist & Entrepreneur bridging <strong>Business Operations</strong> with <strong>AI-Powered Automation</strong>.  
+      Experienced in **administration, marketing, small business operations, and poultry management**.
     </p>
   </header>
 
@@ -174,34 +181,81 @@ footer {
   <div class="main-grid">
     <div class="card">
       <h3>Entrepreneurship</h3>
-      <p>Founder of <strong>Street Vibes</strong>. Managed operations, branding, and digital marketing for a mobile beverage business.</p>
+      <p>Founder of <strong>Street Vibes</strong> — mobile beverage business. Managed operations, branding, and marketing, including sales and customer engagement strategies.</p>
     </div>
     <div class="card">
       <h3>Global Operations</h3>
-      <p>4 years in Taiwan specializing in hospitality marketing and cross-cultural communication, providing operational support and consultancy.</p>
+      <p>4 years in Taiwan, specializing in hospitality marketing, teaching, and cross-cultural communication.</p>
+    </div>
+    <div class="card">
+      <h3>Administration</h3>
+      <p>Experience as an office administrator, front desk officer, and personal assistant. Skilled in scheduling, documentation, and workflow optimization.</p>
+    </div>
+    <div class="card">
+      <h3>Poultry Project</h3>
+      <p>Managed a small-scale poultry farm: budgeting, feed planning, housing construction, and chicken care. Demonstrates operational and project management skills.</p>
     </div>
   </div>
 
-  <!-- TECH SKILLS -->
+  <!-- TECH & DEVELOPMENT -->
   <div class="section-title">Tech & Development</div>
   <div class="main-grid">
     <div class="card">
       <h3>Python & Automation</h3>
-      <p>Developing web scraping tools, sports prediction systems, and automated data solutions for practical business applications.</p>
+      <p>Building web scraping tools, sports prediction systems, and automated data pipelines.</p>
       <div>
-        <span class="project-tag">APIs</span>
-        <span class="project-tag">Scraping</span>
+        <span class="project-tag">Python</span>
+        <span class="project-tag">Web Scraping</span>
+        <span class="project-tag">API</span>
         <span class="project-tag">Automation</span>
       </div>
     </div>
     <div class="card">
       <h3>Digital Marketing</h3>
-      <p>Website development (HTML/CSS), social media campaigns, Canva design, and brand management for small businesses.</p>
+      <p>Website development, Canva designs, social media campaigns, and small business branding.</p>
       <div>
         <span class="project-tag">Web Dev</span>
         <span class="project-tag">Marketing</span>
         <span class="project-tag">Branding</span>
       </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE & PROJECTS INTERACTIVE ACCORDION -->
+  <div class="section-title">Experience & Projects</div>
+
+  <div class="accordion">
+    <div class="accordion-header">Street Vibes (Entrepreneurship)</div>
+    <div class="accordion-content">
+      <p>Founded and ran a mobile beverage business. Responsibilities included operations, digital marketing, client acquisition, budgeting, and product delivery.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Wine Boutique Administration</div>
+    <div class="accordion-content">
+      <p>Managed daily operations, customer service, stock, reporting, and scheduling tasks in a retail wine boutique.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">English Teaching (Taiwan)</div>
+    <div class="accordion-content">
+      <p>Taught English to non-native speakers, developed lesson plans, and managed classroom administration for multiple levels over 3 years.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Poultry Project</div>
+    <div class="accordion-content">
+      <p>Managed small-scale poultry operations, including feed planning, housing construction, budgeting, and care for chickens. Demonstrates practical operational and project management skills.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <div class="accordion-header">Tech Projects</div>
+    <div class="accordion-content">
+      <p>Developed Python automation scripts for sports prediction, data scraping from websites, and API integration. Continuously improving AI-driven solutions for real-world applications.</p>
     </div>
   </div>
 
@@ -219,5 +273,19 @@ footer {
   </footer>
 </div>
 
+<script>
+// Accordion functionality
+const accordions = document.querySelectorAll(".accordion");
+accordions.forEach(acc => {
+  acc.querySelector(".accordion-header").addEventListener("click", () => {
+    const content = acc.querySelector(".accordion-content");
+    const max = content.style.maxHeight;
+    document.querySelectorAll(".accordion-content").forEach(c => c.style.maxHeight = null);
+    if (!max) content.style.maxHeight = content.scrollHeight + "px";
+  });
+});
+</script>
+
 </body>
 </html>
+
