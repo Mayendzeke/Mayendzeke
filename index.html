@@ -1,172 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayanda Zwane | Business & Tech Innovator</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #050505;
-            --card: #121212;
-            --accent: #ff6b00; 
-            --text: #ffffff;
-            --dim: #888;
-        }
-        
-        body { 
-            font-family: 'Outfit', sans-serif; 
-            background: var(--bg); 
-            color: var(--text); 
-            margin: 0; 
-            overflow-x: hidden;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayanda Zwane | Business & Tech Innovator</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050505;
+  --card: #121212;
+  --accent: #ff6b00;
+  --text: #ffffff;
+  --dim: #888888;
+}
 
-        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-        /* Navigation & Socials */
-        nav { 
-            padding: 2rem 0; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            border-bottom: 1px solid #1a1a1a;
-        }
-        .social-links a {
-            color: var(--text);
-            text-decoration: none;
-            margin-left: 15px;
-            font-size: 0.9rem;
-            opacity: 0.7;
-            transition: 0.3s;
-        }
-        .social-links a:hover { opacity: 1; color: var(--accent); }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
 
-        /* Hero */
-        header { padding: 8rem 0 4rem 0; }
-        .hero-label { 
-            color: var(--accent); 
-            text-transform: uppercase; 
-            letter-spacing: 3px; 
-            font-weight: 700; 
-            font-size: 0.8rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-        h1 { font-size: clamp(3rem, 8vw, 5rem); margin: 0; line-height: 0.9; font-weight: 900; }
-        .hero-desc { font-size: 1.2rem; color: var(--dim); max-width: 600px; margin: 2rem 0; }
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
-        /* Grid Layout */
-        .section-title { font-size: 0.8rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem; }
-        .main-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 4rem; }
-        
-        .card { 
-            background: var(--card); 
-            padding: 2rem; 
-            border-radius: 16px; 
-            border: 1px solid #1a1a1a;
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .card:hover { border-color: var(--accent); transform: scale(1.02); }
-        h3 { margin-top: 0; font-size: 1.4rem; }
+/* NAVIGATION */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 0;
+  border-bottom: 1px solid #1a1a1a;
+}
 
-        /* Projects Section */
-        .project-tag { 
-            background: #1e1e1e; 
-            padding: 4px 12px; 
-            border-radius: 20px; 
-            font-size: 0.75rem; 
-            color: #ccc;
-            margin-right: 5px;
-            border: 1px solid #333;
-        }
+nav .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: 1px; }
 
-        /* Footer / Contact */
-        .contact-box { 
-            background: var(--accent); 
-            padding: 4rem 2rem; 
-            border-radius: 24px; 
-            text-align: center;
-            margin: 4rem 0;
-            color: black;
-        }
-        .contact-box h2 { font-size: 2.5rem; margin: 0; font-weight: 900; }
-        .contact-box p { font-weight: 500; font-size: 1.1rem; }
-        .email-link { color: black; font-weight: 900; text-decoration: none; font-size: 1.5rem; border-bottom: 3px solid black; }
+.social-links a {
+  color: var(--text);
+  text-decoration: none;
+  margin-left: 15px;
+  opacity: 0.7;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
 
-        footer { padding: 4rem 0; text-align: center; color: #444; font-size: 0.8rem; }
+.social-links a:hover { color: var(--accent); opacity: 1; }
 
-        @media (max-width: 768px) {
-            .main-grid { grid-template-columns: 1fr; }
-            h1 { font-size: 3.5rem; }
-        }
-    </style>
+/* HERO */
+header { padding: 8rem 0 4rem; text-align: center; }
+.hero-label { 
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; margin-bottom: 1rem; }
+.hero-desc { color: var(--dim); font-size: 1.2rem; max-width: 650px; margin: 0 auto; }
+
+/* SECTION TITLES */
+.section-title {
+  font-size: 0.8rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 3rem 0 1rem;
+}
+
+/* GRID LAYOUT */
+.main-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.card {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid #1a1a1a;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover { 
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--accent);
+}
+
+.card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.card p { color: var(--dim); font-size: 0.95rem; }
+.project-tag {
+  display: inline-block;
+  background: #1e1e1e;
+  color: #ccc;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  margin-right: 5px;
+  border: 1px solid #333;
+  margin-top: 10px;
+}
+
+/* CONTACT SECTION */
+.contact-box {
+  background: var(--accent);
+  color: #000;
+  padding: 4rem 2rem;
+  border-radius: 24px;
+  text-align: center;
+  margin: 4rem 0;
+}
+
+.contact-box h2 { font-size: 2.5rem; font-weight: 900; margin: 0.5rem 0; }
+.contact-box p { font-weight: 500; font-size: 1.1rem; }
+.email-link { 
+  color: black;
+  font-weight: 900;
+  font-size: 1.5rem;
+  text-decoration: none;
+  border-bottom: 3px solid black;
+  padding-bottom: 3px;
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  color: #444;
+  font-size: 0.8rem;
+  padding: 2rem 0;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  header h1 { font-size: 3.5rem; }
+}
+</style>
 </head>
 <body>
 
 <div class="container">
-    <nav>
-        <div style="font-weight: 900; font-size: 1.2rem;">A.ZWANE</div>
-        <div class="social-links">
-            <a href="https://www.linkedin.com/in/ayanda-zwane-412922113/" target="_blank">LinkedIn</a>
-            <a href="https://www.instagram.com/m_a_y_e_n_d_z_e_k_e_/" target="_blank">Instagram</a>
-            <a href="https://www.facebook.com/ayanda.zwane.320650/" target="_blank">Facebook</a>
-        </div>
-    </nav>
-
-    <header>
-        <span class="hero-label">Available for Innovation</span>
-        <h1>AYANDA ZWANE.</h1>
-        <p class="hero-desc">
-            BBA Specialist & Entrepreneur. Bridging the gap between <strong>Business Operations</strong> and <strong>AI-Powered Automation</strong>.
-        </p>
-    </header>
-
-    <div class="section-title">Core Capability</div>
-    <div class="main-grid">
-        <div class="card">
-            <h3>Entrepreneurship</h3>
-            <p style="color: var(--dim);">Founder of <strong>Street Vibes</strong>. Managed end-to-end operations, digital marketing, and branding for a mobile beverage startup.</p>
-        </div>
-        <div class="card">
-            <h3>Global Operations</h3>
-            <p style="color: var(--dim);">4 years in <strong>Taiwan</strong>. Specialized in hospitality marketing and cross-cultural communication as a consultant.</p>
-        </div>
+  <!-- NAV -->
+  <nav>
+    <div class="logo">AYANDA ZWANE</div>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/ayanda-zwane-412922113/" target="_blank">LinkedIn</a>
+      <a href="https://www.instagram.com/m_a_y_e_n_d_z_e_k_e_/" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/ayanda.zwane.320650/" target="_blank">Facebook</a>
     </div>
+  </nav>
 
-    <div class="section-title">Tech & Development</div>
-    <div class="main-grid">
-        <div class="card">
-            <h3>Python & AI</h3>
-            <p style="color: var(--dim);">Developing web scraping tools, sports prediction systems, and automated data handling solutions.</p>
-            <div style="margin-top: 15px;">
-                <span class="project-tag">APIs</span>
-                <span class="project-tag">Scraping</span>
-                <span class="project-tag">Automation</span>
-            </div>
-        </div>
-        <div class="card">
-            <h3>Digital Presence</h3>
-            <p style="color: var(--dim);">Full-stack marketing strategy including HTML/CSS development and Canva graphic design.</p>
-            <div style="margin-top: 15px;">
-                <span class="project-tag">Web Dev</span>
-                <span class="project-tag">Marketing</span>
-                <span class="project-tag">Branding</span>
-            </div>
-        </div>
+  <!-- HERO -->
+  <header>
+    <span class="hero-label">Business & Tech Innovator</span>
+    <h1>AYANDA ZWANE</h1>
+    <p class="hero-desc">
+      BBA Specialist & Entrepreneur bridging <strong>Business Operations</strong> with <strong>AI-Powered Automation</strong>.
+    </p>
+  </header>
+
+  <!-- CORE CAPABILITIES -->
+  <div class="section-title">Core Capabilities</div>
+  <div class="main-grid">
+    <div class="card">
+      <h3>Entrepreneurship</h3>
+      <p>Founder of <strong>Street Vibes</strong>. Managed operations, branding, and digital marketing for a mobile beverage business.</p>
     </div>
-
-    <div class="contact-box">
-        <p>HAVE A PROJECT IN MIND?</p>
-        <h2>Let's build the future.</h2>
-        <br>
-        <a href="mailto:ayandaagustozwane@gmail.com" class="email-link">ayandaagustozwane@gmail.com</a>
-        <p style="margin-top: 20px;">+268 7824 0679 | Ezulwini, Eswatini</p>
+    <div class="card">
+      <h3>Global Operations</h3>
+      <p>4 years in Taiwan specializing in hospitality marketing and cross-cultural communication, providing operational support and consultancy.</p>
     </div>
+  </div>
 
-    <footer>
-        &copy; 2026 AYANDA ZWANE. ALL RIGHTS RESERVED.
-    </footer>
+  <!-- TECH SKILLS -->
+  <div class="section-title">Tech & Development</div>
+  <div class="main-grid">
+    <div class="card">
+      <h3>Python & Automation</h3>
+      <p>Developing web scraping tools, sports prediction systems, and automated data solutions for practical business applications.</p>
+      <div>
+        <span class="project-tag">APIs</span>
+        <span class="project-tag">Scraping</span>
+        <span class="project-tag">Automation</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Digital Marketing</h3>
+      <p>Website development (HTML/CSS), social media campaigns, Canva design, and brand management for small businesses.</p>
+      <div>
+        <span class="project-tag">Web Dev</span>
+        <span class="project-tag">Marketing</span>
+        <span class="project-tag">Branding</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-box">
+    <p>HAVE A PROJECT IN MIND?</p>
+    <h2>Let's Build the Future</h2>
+    <a href="mailto:ayandaagustozwane@gmail.com" class="email-link">ayandaagustozwane@gmail.com</a>
+    <p style="margin-top: 20px;">+268 7824 0679 | Ezulwini, Eswatini</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2026 AYANDA ZWANE. ALL RIGHTS RESERVED.
+  </footer>
 </div>
 
 </body>
