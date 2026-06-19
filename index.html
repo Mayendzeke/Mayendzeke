@@ -3,289 +3,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ayanda Zwane | Business & Tech Innovator</title>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+<title>Ayanda Zwane | MΛIN Ecosystem Builder</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
   --bg: #050505;
-  --card: #121212;
+  --card: rgba(18,18,18,0.75);
+  --glass: rgba(255,255,255,0.04);
   --accent: #ff6b00;
   --text: #ffffff;
-  --dim: #888888;
+  --dim: #a0a0a0;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
 body {
   font-family: 'Outfit', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
+/* SCROLL BAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 10px;
+}
+
+/* PROGRESS BAR */
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--accent);
+  z-index: 999;
+}
+
+/* CONTAINER */
 .container {
-  max-width: 1000px;
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: auto;
   padding: 0 20px;
 }
 
-/* NAVIGATION */
+/* NAV */
 nav {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 2rem 0;
-  border-bottom: 1px solid #1a1a1a;
+  padding: 25px 0;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+  background: rgba(5,5,5,0.6);
+  z-index: 100;
 }
-nav .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: 1px; }
-.social-links a {
-  color: var(--text);
-  text-decoration: none;
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+nav a {
+  color: var(--dim);
   margin-left: 15px;
-  opacity: 0.7;
-  font-size: 0.9rem;
+  text-decoration: none;
   transition: 0.3s;
 }
-.social-links a:hover { color: var(--accent); opacity: 1; }
+nav a:hover {
+  color: var(--accent);
+}
 
 /* HERO */
-header { padding: 8rem 0 4rem; text-align: center; }
-.hero-label { 
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-weight: 700;
-  font-size: 0.85rem;
-  margin-bottom: 1rem;
+.hero {
+  text-align: center;
+  padding: 120px 20px 80px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 5rem);
+  font-weight: 900;
+}
+
+.hero p {
+  color: var(--dim);
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 1.1rem;
+}
+
+.badge {
   display: inline-block;
-}
-h1 { font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; margin-bottom: 1rem; }
-.hero-desc { color: var(--dim); font-size: 1.2rem; max-width: 650px; margin: 0 auto; }
-
-/* SECTION TITLES */
-.section-title {
-  font-size: 0.8rem;
+  padding: 6px 14px;
+  background: rgba(255,107,0,0.1);
+  border: 1px solid rgba(255,107,0,0.4);
   color: var(--accent);
-  text-transform: uppercase;
+  font-size: 0.8rem;
   letter-spacing: 2px;
-  margin: 3rem 0 1rem;
+  margin-bottom: 15px;
+  border-radius: 20px;
 }
 
-/* GRID LAYOUT */
-.main-grid {
+/* SECTIONS */
+section {
+  margin: 80px 0;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s ease;
+}
+
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section-title {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--accent);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+/* GRID */
+.grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 4rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
 }
 
+/* CARDS */
 .card {
   background: var(--card);
-  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 25px;
   border-radius: 16px;
-  border: 1px solid #1a1a1a;
-  transition: transform 0.3s ease, border-color 0.3s ease;
-  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: 0.4s;
 }
 
-.card:hover { 
-  transform: translateY(-5px) scale(1.02);
+.card:hover {
+  transform: translateY(-8px);
   border-color: var(--accent);
 }
 
-.card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
-.card p { color: var(--dim); font-size: 0.95rem; }
+.card h3 {
+  margin-bottom: 10px;
+}
 
-.project-tag {
+.card p {
+  color: var(--dim);
+  font-size: 0.95rem;
+}
+
+/* STACK TAGS */
+.tag {
   display: inline-block;
-  background: #1e1e1e;
-  color: #ccc;
-  padding: 4px 12px;
-  border-radius: 20px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 15px;
+  background: rgba(255,255,255,0.05);
   font-size: 0.75rem;
   margin-right: 5px;
-  border: 1px solid #333;
-  margin-top: 10px;
+  color: #ccc;
 }
 
-/* INTERACTIVE ACCORDION FOR EXPERIENCE & PROJECTS */
-.accordion { background: var(--card); border-radius: 12px; border: 1px solid #1a1a1a; margin-bottom: 1rem; }
-.accordion-header { padding: 1rem 1.5rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-.accordion-header:hover { background: #1a1a1a; }
-.accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 1.5rem; }
-.accordion-content p { padding: 1rem 0; color: var(--dim); }
-
-/* CONTACT SECTION */
-.contact-box {
-  background: var(--accent);
+/* CONTACT */
+.contact {
+  background: linear-gradient(135deg, var(--accent), #ff3c00);
+  padding: 60px;
+  text-align: center;
+  border-radius: 20px;
   color: #000;
-  padding: 4rem 2rem;
-  border-radius: 24px;
-  text-align: center;
-  margin: 4rem 0;
 }
 
-.contact-box h2 { font-size: 2.5rem; font-weight: 900; margin: 0.5rem 0; }
-.contact-box p { font-weight: 500; font-size: 1.1rem; }
-.email-link { 
-  color: black;
+.contact h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.contact a {
+  color: #000;
   font-weight: 900;
-  font-size: 1.5rem;
   text-decoration: none;
-  border-bottom: 3px solid black;
-  padding-bottom: 3px;
-  display: inline-block;
-  margin-top: 1rem;
+  border-bottom: 2px solid #000;
 }
 
-/* FOOTER */
-footer {
-  text-align: center;
-  color: #444;
-  font-size: 0.8rem;
-  padding: 2rem 0;
-  margin-bottom: 2rem;
-}
-
-@media (max-width: 768px) {
-  header h1 { font-size: 3.5rem; }
+/* ANIMATION */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 </style>
 </head>
+
 <body>
 
+<div id="progress"></div>
+
 <div class="container">
-  <!-- NAV -->
-  <nav>
-    <div class="logo">AYANDA ZWANE</div>
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/ayanda-zwane-412922113/" target="_blank">LinkedIn</a>
-      <a href="https://www.instagram.com/m_a_y_e_n_d_z_e_k_e_/" target="_blank">Instagram</a>
-      <a href="https://www.facebook.com/ayanda.zwane.320650/" target="_blank">Facebook</a>
+
+<nav>
+  <div class="logo">Λ CONSORTIUM</div>
+  <div>
+    <a href="#">LinkedIn</a>
+    <a href="#">GitHub</a>
+    <a href="#">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">SYSTEM BUILDER • ENTREPRENEUR • INNOVATOR</div>
+  <h1>AYANDA ZWANE</h1>
+  <p>
+    I build interconnected systems that merge business logic, human behavior, and artificial intelligence.
+    Focused on designing scalable ecosystems like <strong>MΛIN</strong>, <strong>MIA</strong>, and future Λ Consortium platforms.
+  </p>
+</div>
+
+<!-- ABOUT -->
+<section class="reveal">
+  <div class="section-title">About Philosophy</div>
+  <p style="color:#aaa; max-width:800px;">
+    I operate at the intersection of business systems, education, and automation.
+    My work is not isolated projects — it is the construction of a connected ecosystem where each system strengthens the next.
+  </p>
+</section>
+
+<!-- PERSONAL STACK -->
+<section class="reveal">
+  <div class="section-title">Personal Stack</div>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Strategy & Systems</h3>
+      <p>Business modeling, operational design, ecosystem architecture.</p>
+      <span class="tag">Systems Thinking</span>
+      <span class="tag">Strategy</span>
     </div>
-  </nav>
 
-  <!-- HERO -->
-  <header>
-    <span class="hero-label">Business & Tech Innovator</span>
-    <h1>AYANDA ZWANE</h1>
-    <p class="hero-desc">
-      BBA Specialist & Entrepreneur bridging <strong>Business Operations</strong> with <strong>AI-Powered Automation</strong>.  
-      Experienced in **administration, marketing, small business operations, and poultry management**.
-    </p>
-  </header>
+    <div class="card">
+      <h3>Business & Operations</h3>
+      <p>Entrepreneurship, retail operations, customer systems, logistics.</p>
+      <span class="tag">Execution</span>
+      <span class="tag">Operations</span>
+    </div>
 
-  <!-- CORE CAPABILITIES -->
-  <div class="section-title">Core Capabilities</div>
-  <div class="main-grid">
+    <div class="card">
+      <h3>Digital & Creative</h3>
+      <p>Marketing, branding, UI concepts, digital storytelling.</p>
+      <span class="tag">Marketing</span>
+      <span class="tag">Branding</span>
+    </div>
+
+    <div class="card">
+      <h3>Technology</h3>
+      <p>Python automation, APIs, AI systems, web architecture.</p>
+      <span class="tag">AI</span>
+      <span class="tag">Automation</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="reveal">
+  <div class="section-title">Ecosystem Projects</div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>MΛIN</h3>
+      <p>An AI-powered educational ecosystem connecting students, tutors, and parents into a unified learning system.</p>
+    </div>
+
+    <div class="card">
+      <h3>MIA</h3>
+      <p>AI assistant designed to support tutors and enhance learning through contextual intelligence.</p>
+    </div>
+
+    <div class="card">
+      <h3>Λ Consortium</h3>
+      <p>Long-term vision to build scalable AI-driven platforms solving education and economic inefficiencies.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="reveal">
+  <div class="section-title">Experience</div>
+
+  <div class="grid">
+
     <div class="card">
       <h3>Entrepreneurship</h3>
-      <p>Founder of <strong>Street Vibes</strong> — mobile beverage business. Managed operations, branding, and marketing, including sales and customer engagement strategies.</p>
+      <p>Built and operated small business ventures including beverage services and customer-driven operations.</p>
     </div>
+
     <div class="card">
-      <h3>Global Operations</h3>
-      <p>4 years in Taiwan, specializing in hospitality marketing, teaching, and cross-cultural communication.</p>
+      <h3>Taiwan (Teaching)</h3>
+      <p>3 years teaching English and adapting to cross-cultural education systems.</p>
     </div>
+
     <div class="card">
       <h3>Administration</h3>
-      <p>Experience as an office administrator, front desk officer, and personal assistant. Skilled in scheduling, documentation, and workflow optimization.</p>
+      <p>Office management, workflow coordination, customer operations, and reporting systems.</p>
     </div>
-    <div class="card">
-      <h3>Poultry Project</h3>
-      <p>Managed a small-scale poultry farm: budgeting, feed planning, housing construction, and chicken care. Demonstrates operational and project management skills.</p>
-    </div>
+
   </div>
+</section>
 
-  <!-- TECH & DEVELOPMENT -->
-  <div class="section-title">Tech & Development</div>
-  <div class="main-grid">
-    <div class="card">
-      <h3>Python & Automation</h3>
-      <p>Building web scraping tools, sports prediction systems, and automated data pipelines.</p>
-      <div>
-        <span class="project-tag">Python</span>
-        <span class="project-tag">Web Scraping</span>
-        <span class="project-tag">API</span>
-        <span class="project-tag">Automation</span>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Digital Marketing</h3>
-      <p>Website development, Canva designs, social media campaigns, and small business branding.</p>
-      <div>
-        <span class="project-tag">Web Dev</span>
-        <span class="project-tag">Marketing</span>
-        <span class="project-tag">Branding</span>
-      </div>
-    </div>
+<!-- CONTACT -->
+<section class="reveal">
+  <div class="contact">
+    <h2>Let’s Build Something Intelligent</h2>
+    <p>Open for collaboration, AI systems, and startup development.</p>
+    <br>
+    <a href="mailto:ayandaagustozwane@gmail.com">ayandaagustozwane@gmail.com</a>
   </div>
+</section>
 
-  <!-- EXPERIENCE & PROJECTS INTERACTIVE ACCORDION -->
-  <div class="section-title">Experience & Projects</div>
-
-  <div class="accordion">
-    <div class="accordion-header">Street Vibes (Entrepreneurship)</div>
-    <div class="accordion-content">
-      <p>Founded and ran a mobile beverage business. Responsibilities included operations, digital marketing, client acquisition, budgeting, and product delivery.</p>
-    </div>
-  </div>
-
-  <div class="accordion">
-    <div class="accordion-header">Wine Boutique Administration</div>
-    <div class="accordion-content">
-      <p>Managed daily operations, customer service, stock, reporting, and scheduling tasks in a retail wine boutique.</p>
-    </div>
-  </div>
-
-  <div class="accordion">
-    <div class="accordion-header">English Teaching (Taiwan)</div>
-    <div class="accordion-content">
-      <p>Taught English to non-native speakers, developed lesson plans, and managed classroom administration for multiple levels over 3 years.</p>
-    </div>
-  </div>
-
-  <div class="accordion">
-    <div class="accordion-header">Poultry Project</div>
-    <div class="accordion-content">
-      <p>Managed small-scale poultry operations, including feed planning, housing construction, budgeting, and care for chickens. Demonstrates practical operational and project management skills.</p>
-    </div>
-  </div>
-
-  <div class="accordion">
-    <div class="accordion-header">Tech Projects</div>
-    <div class="accordion-content">
-      <p>Developed Python automation scripts for sports prediction, data scraping from websites, and API integration. Continuously improving AI-driven solutions for real-world applications.</p>
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <div class="contact-box">
-    <p>HAVE A PROJECT IN MIND?</p>
-    <h2>Let's Build the Future</h2>
-    <a href="mailto:ayandaagustozwane@gmail.com" class="email-link">ayandaagustozwane@gmail.com</a>
-    <p style="margin-top: 20px;">+268 7824 0679 | Ezulwini, Eswatini</p>
-  </div>
-
-  <!-- FOOTER -->
-  <footer>
-    &copy; 2026 AYANDA ZWANE. ALL RIGHTS RESERVED.
-  </footer>
 </div>
 
 <script>
-// Accordion functionality
-const accordions = document.querySelectorAll(".accordion");
-accordions.forEach(acc => {
-  acc.querySelector(".accordion-header").addEventListener("click", () => {
-    const content = acc.querySelector(".accordion-content");
-    const max = content.style.maxHeight;
-    document.querySelectorAll(".accordion-content").forEach(c => c.style.maxHeight = null);
-    if (!max) content.style.maxHeight = content.scrollHeight + "px";
+
+// Scroll reveal
+const sections = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
   });
-});
+}, { threshold: 0.1 });
+
+sections.forEach(section => observer.observe(section));
+
+// Progress bar
+window.onscroll = () => {
+  let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+  let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  let scrolled = (winScroll / height) * 100;
+  document.getElementById("progress").style.width = scrolled + "%";
+};
+
 </script>
 
 </body>
 </html>
-
