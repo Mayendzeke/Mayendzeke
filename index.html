@@ -3,368 +3,3398 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ayanda Zwane | MΛIN Ecosystem Builder</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="Ayanda Zwane — Entrepreneur, Systems Builder, Business Administrator and AI Ecosystem Developer from Eswatini.">
+<meta name="author" content="Ayanda Zwane">
+<meta name="theme-color" content="#030303">
+
+<title>Ayanda Zwane — Systems Builder</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
 :root {
-  --bg: #050505;
-  --card: rgba(18,18,18,0.75);
-  --glass: rgba(255,255,255,0.04);
-  --accent: #ff6b00;
-  --text: #ffffff;
-  --dim: #a0a0a0;
+    --bg: #030303;
+    --bg-soft: #080808;
+
+    --glass: rgba(255,255,255,0.055);
+    --glass-hover: rgba(255,255,255,0.09);
+    --glass-border: rgba(255,255,255,0.10);
+
+    --white: #ffffff;
+    --text: #e9e9e9;
+    --muted: #929292;
+    --dim: #686868;
+
+    --accent: #ff6b00;
+    --accent-light: #ff9a4d;
+    --accent-dark: #c94e00;
+
+    --success: #6dff9c;
+
+    --radius: 24px;
+
+    --shadow:
+        0 30px 80px rgba(0,0,0,0.45);
+
+    --glow:
+        0 0 80px rgba(255,107,0,0.12);
 }
 
+
+/* =========================================================
+   RESET
+========================================================= */
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Outfit', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.6;
-  overflow-x: hidden;
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(255,107,0,0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 45%,
+            rgba(255,107,0,0.055),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 100%,
+            rgba(255,107,0,0.04),
+            transparent 35%
+        ),
+        var(--bg);
+
+    color: var(--text);
+
+    font-family: "Manrope", sans-serif;
+
+    line-height: 1.7;
+
+    overflow-x: hidden;
 }
 
-/* SCROLL BAR */
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px
+        );
+
+    background-size: 60px 60px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 90%
+        );
+
+    pointer-events: none;
+
+    z-index: -2;
+}
+
+
+.noise {
+    position: fixed;
+
+    inset: 0;
+
+    opacity: 0.035;
+
+    pointer-events: none;
+
+    z-index: 9999;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
 ::-webkit-scrollbar {
-  width: 8px;
+    width: 7px;
 }
+
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
-  border-radius: 10px;
+    background: var(--accent);
+
+    border-radius: 20px;
 }
 
-/* PROGRESS BAR */
+
+/* =========================================================
+   PROGRESS BAR
+========================================================= */
+
 #progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 3px;
-  width: 0%;
-  background: var(--accent);
-  z-index: 999;
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    height: 3px;
+
+    width: 0%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--accent-dark),
+            var(--accent-light)
+        );
+
+    box-shadow:
+        0 0 15px rgba(255,107,0,0.8);
+
+    z-index: 10000;
 }
 
-/* CONTAINER */
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
 .container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 0 20px;
+    width: min(
+        1180px,
+        calc(100% - 40px)
+    );
+
+    margin: auto;
 }
 
-/* NAV */
-nav {
-  display: flex;
-  justify-content: space-between;
-  padding: 25px 0;
-  position: sticky;
-  top: 0;
-  backdrop-filter: blur(10px);
-  background: rgba(5,5,5,0.6);
-  z-index: 100;
+
+/* =========================================================
+   GLASSMORPHISM
+========================================================= */
+
+.glass {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.075),
+            rgba(255,255,255,0.025)
+        );
+
+    border:
+        1px solid var(--glass-border);
+
+    backdrop-filter: blur(22px);
+
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow: var(--shadow);
 }
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+nav {
+    position: sticky;
+
+    top: 15px;
+
+    margin-top: 15px;
+
+    z-index: 500;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 15px 20px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(5,5,5,0.72);
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(25px);
+
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.3);
+}
+
 
 .logo {
-  font-weight: 900;
-  letter-spacing: 2px;
+    font-family: "Outfit", sans-serif;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    font-size: 1rem;
+
+    color: white;
 }
 
-nav a {
-  color: var(--dim);
-  margin-left: 15px;
-  text-decoration: none;
-  transition: 0.3s;
-}
-nav a:hover {
-  color: var(--accent);
+
+.logo span {
+    color: var(--accent);
 }
 
-/* HERO */
+
+.nav-links {
+    display: flex;
+
+    gap: 25px;
+}
+
+
+.nav-links a {
+    color: var(--muted);
+
+    text-decoration: none;
+
+    font-size: 0.82rem;
+
+    transition: 0.3s;
+}
+
+
+.nav-links a:hover {
+    color: white;
+}
+
+
+.menu-btn {
+    display: none;
+
+    border: 0;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 1.4rem;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
 .hero {
-  text-align: center;
-  padding: 120px 20px 80px;
-  opacity: 0;
-  transform: translateY(30px);
-  animation: fadeUp 1s ease forwards;
+    min-height: 88vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 100px 0 70px;
+
+    position: relative;
 }
 
-.hero h1 {
-  font-size: clamp(3rem, 7vw, 5rem);
-  font-weight: 900;
+
+.hero-orb {
+    position: absolute;
+
+    width: 450px;
+    height: 450px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,107,0,0.16),
+            transparent 70%
+        );
+
+    filter: blur(10px);
+
+    pointer-events: none;
+
+    z-index: -1;
 }
 
-.hero p {
-  color: var(--dim);
-  max-width: 700px;
-  margin: 20px auto;
-  font-size: 1.1rem;
-}
 
 .badge {
-  display: inline-block;
-  padding: 6px 14px;
-  background: rgba(255,107,0,0.1);
-  border: 1px solid rgba(255,107,0,0.4);
-  color: var(--accent);
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-  border-radius: 20px;
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 8px 15px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid rgba(255,107,0,0.3);
+
+    background:
+        rgba(255,107,0,0.07);
+
+    color: var(--accent-light);
+
+    font-size: 0.72rem;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    margin-bottom: 25px;
 }
 
-/* SECTIONS */
+
+.badge::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--success);
+
+    box-shadow:
+        0 0 12px rgba(109,255,156,0.8);
+}
+
+
+.hero h1 {
+    font-family: "Outfit", sans-serif;
+
+    font-size:
+        clamp(
+            4rem,
+            11vw,
+            8.5rem
+        );
+
+    line-height: 0.9;
+
+    letter-spacing: -5px;
+
+    font-weight: 900;
+
+    background:
+        linear-gradient(
+            120deg,
+            white 20%,
+            #a9a9a9 50%,
+            var(--accent-light) 100%
+        );
+
+    -webkit-background-clip: text;
+
+    background-clip: text;
+
+    color: transparent;
+
+    margin-bottom: 30px;
+}
+
+
+.hero h1 .accent {
+    color: var(--accent);
+}
+
+
+.hero-description {
+    max-width: 760px;
+
+    margin: auto;
+
+    color: var(--muted);
+
+    font-size: 1.05rem;
+}
+
+
+.hero-description strong {
+    color: white;
+}
+
+
+.hero-buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 35px;
+
+    flex-wrap: wrap;
+}
+
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 13px 21px;
+
+    border-radius: 12px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    font-size: 0.85rem;
+
+    transition: 0.3s;
+
+    cursor: pointer;
+}
+
+
+.btn-primary {
+    background: var(--accent);
+
+    color: #050505;
+
+    box-shadow:
+        0 10px 30px rgba(255,107,0,0.2);
+}
+
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 40px rgba(255,107,0,0.35);
+}
+
+
+.btn-secondary {
+    color: white;
+
+    border:
+        1px solid var(--glass-border);
+
+    background: var(--glass);
+}
+
+
+.btn-secondary:hover {
+    background: var(--glass-hover);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
 section {
-  margin: 80px 0;
-  opacity: 0;
-  transform: translateY(30px);
-  transition: 0.8s ease;
+    margin: 130px 0;
 }
 
-section.show {
-  opacity: 1;
-  transform: translateY(0);
+
+.section-header {
+    margin-bottom: 35px;
 }
 
-.section-title {
-  font-size: 0.75rem;
-  letter-spacing: 3px;
-  color: var(--accent);
-  margin-bottom: 20px;
-  text-transform: uppercase;
+
+.eyebrow {
+    color: var(--accent);
+
+    font-size: 0.7rem;
+
+    letter-spacing: 3px;
+
+    font-weight: 800;
+
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
 }
 
-/* GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+
+.section-header h2 {
+    font-family: "Outfit", sans-serif;
+
+    font-size:
+        clamp(
+            2rem,
+            5vw,
+            3.3rem
+        );
+
+    line-height: 1.05;
+
+    letter-spacing: -1px;
+
+    color: white;
 }
 
-/* CARDS */
-.card {
-  background: var(--card);
-  border: 1px solid rgba(255,255,255,0.06);
-  padding: 25px;
-  border-radius: 16px;
-  backdrop-filter: blur(10px);
-  transition: 0.4s;
+
+.section-header p {
+    max-width: 680px;
+
+    color: var(--muted);
+
+    margin-top: 15px;
 }
 
-.card:hover {
-  transform: translateY(-8px);
-  border-color: var(--accent);
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-grid {
+    display: grid;
+
+    grid-template-columns:
+        1.4fr
+        0.6fr;
+
+    gap: 25px;
 }
 
-.card h3 {
-  margin-bottom: 10px;
+
+.about-card {
+    padding: 35px;
+
+    border-radius: var(--radius);
 }
 
-.card p {
-  color: var(--dim);
-  font-size: 0.95rem;
+
+.about-card p {
+    color: #b2b2b2;
+
+    margin-bottom: 18px;
 }
 
-/* STACK TAGS */
-.tag {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 4px 10px;
-  border-radius: 15px;
-  background: rgba(255,255,255,0.05);
-  font-size: 0.75rem;
-  margin-right: 5px;
-  color: #ccc;
+
+.about-card strong {
+    color: white;
 }
 
-/* CONTACT */
+
+.identity-card {
+    padding: 30px;
+
+    border-radius: var(--radius);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+}
+
+
+.identity-symbol {
+    font-family: "Outfit";
+
+    font-size: 7rem;
+
+    line-height: 0.8;
+
+    font-weight: 900;
+
+    color: var(--accent);
+
+    opacity: 0.9;
+}
+
+
+.identity-card small {
+    color: var(--dim);
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
+
+.identity-card h3 {
+    font-family: "Outfit";
+
+    font-size: 1.5rem;
+
+    margin-top: 8px;
+
+    color: white;
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+
+.stat {
+    padding: 25px;
+
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+
+.stat-number {
+    font-family: "Outfit";
+
+    font-size: 2rem;
+
+    font-weight: 900;
+
+    color: white;
+}
+
+
+.stat-label {
+    color: var(--dim);
+
+    font-size: 0.75rem;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   ECOSYSTEM
+========================================================= */
+
+.ecosystem {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.project {
+    padding: 30px;
+
+    border-radius: var(--radius);
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: 0.4s;
+}
+
+
+.project::after {
+    content: "";
+
+    position: absolute;
+
+    width: 160px;
+    height: 160px;
+
+    right: -80px;
+    bottom: -80px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,107,0,0.18),
+            transparent 70%
+        );
+
+    transition: 0.4s;
+}
+
+
+.project:hover {
+    transform: translateY(-8px);
+
+    border-color:
+        rgba(255,107,0,0.4);
+}
+
+
+.project:hover::after {
+    transform: scale(1.5);
+}
+
+
+.project-number {
+    color: var(--accent);
+
+    font-size: 0.7rem;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+
+.project h3 {
+    font-family: "Outfit";
+
+    font-size: 2rem;
+
+    margin: 20px 0 10px;
+
+    color: white;
+}
+
+
+.project p {
+    color: var(--muted);
+
+    font-size: 0.9rem;
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.project-footer {
+    margin-top: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    color: var(--dim);
+
+    font-size: 0.72rem;
+}
+
+
+.status {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+.status::before {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+}
+
+
+/* =========================================================
+   SKILLS
+========================================================= */
+
+.skills-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+.skill-card {
+    padding: 30px;
+
+    border-radius: var(--radius);
+}
+
+
+.skill-card h3 {
+    font-family: "Outfit";
+
+    margin-bottom: 15px;
+
+    color: white;
+}
+
+
+.skill-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+
+.skill {
+    padding: 7px 12px;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    border:
+        1px solid rgba(255,255,255,0.07);
+
+    color: #bdbdbd;
+
+    font-size: 0.73rem;
+}
+
+
+/* =========================================================
+   EXPERIENCE TIMELINE
+========================================================= */
+
+.timeline {
+    position: relative;
+
+    max-width: 900px;
+}
+
+
+.timeline::before {
+    content: "";
+
+    position: absolute;
+
+    left: 8px;
+
+    top: 0;
+
+    bottom: 0;
+
+    width: 1px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--accent),
+            transparent
+        );
+}
+
+
+.timeline-item {
+    position: relative;
+
+    padding-left: 45px;
+
+    margin-bottom: 45px;
+}
+
+
+.timeline-item::before {
+    content: "";
+
+    position: absolute;
+
+    left: 3px;
+
+    top: 8px;
+
+    width: 11px;
+    height: 11px;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    box-shadow:
+        0 0 18px rgba(255,107,0,0.7);
+}
+
+
+.timeline-date {
+    color: var(--accent-light);
+
+    font-size: 0.72rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+
+.timeline-item h3 {
+    color: white;
+
+    font-family: "Outfit";
+
+    font-size: 1.3rem;
+
+    margin: 5px 0;
+}
+
+
+.timeline-company {
+    color: var(--muted);
+
+    font-size: 0.85rem;
+
+    margin-bottom: 8px;
+}
+
+
+.timeline-item p {
+    color: var(--dim);
+
+    font-size: 0.88rem;
+}
+
+
+/* =========================================================
+   EDUCATION
+========================================================= */
+
+.education-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+
+.education-card {
+    padding: 30px;
+
+    border-radius: var(--radius);
+
+    transition: 0.35s;
+}
+
+
+.education-card:hover {
+    transform: translateY(-5px);
+
+    border-color:
+        rgba(255,107,0,0.3);
+}
+
+
+.education-card h3 {
+    font-family: "Outfit";
+
+    font-size: 1.25rem;
+
+    color: white;
+
+    margin-bottom: 7px;
+}
+
+
+.education-card .school {
+    color: var(--accent-light);
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+}
+
+
+.education-card .period {
+    color: var(--dim);
+
+    font-size: 0.75rem;
+
+    margin: 5px 0 15px;
+}
+
+
+.education-card p {
+    color: var(--muted);
+
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   EDUCATION JOURNEY LINE
+========================================================= */
+
+.education-journey {
+    margin-top: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 0;
+}
+
+
+.journey-step {
+    flex: 1;
+
+    text-align: center;
+
+    position: relative;
+}
+
+
+.journey-step:not(:last-child)::after {
+    content: "";
+
+    position: absolute;
+
+    top: 12px;
+
+    left: 60%;
+
+    width: 80%;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--accent),
+            rgba(255,107,0,0.05)
+        );
+}
+
+
+.journey-dot {
+    width: 25px;
+    height: 25px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+
+    border:
+        5px solid #090909;
+
+    box-shadow:
+        0 0 20px rgba(255,107,0,0.5);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+.journey-step h4 {
+    margin-top: 12px;
+
+    color: white;
+
+    font-family: "Outfit";
+
+    font-size: 0.85rem;
+}
+
+
+.journey-step span {
+    color: var(--dim);
+
+    font-size: 0.65rem;
+}
+
+
+/* =========================================================
+   ENTREPRENEURSHIP
+========================================================= */
+
+.business-feature {
+    display: grid;
+
+    grid-template-columns:
+        0.8fr
+        1.2fr;
+
+    gap: 20px;
+
+    padding: 20px;
+
+    border-radius: var(--radius);
+}
+
+
+.business-brand {
+    min-height: 330px;
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(255,107,0,0.25),
+            transparent 45%
+        ),
+        #090909;
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-direction: column;
+}
+
+
+.business-brand h3 {
+    font-family: "Outfit";
+
+    font-size: 4rem;
+
+    font-weight: 900;
+
+    letter-spacing: -3px;
+}
+
+
+.business-brand h3 span {
+    color: var(--accent);
+}
+
+
+.business-brand p {
+    color: var(--dim);
+
+    letter-spacing: 3px;
+
+    font-size: 0.7rem;
+
+    text-transform: uppercase;
+}
+
+
+.business-content {
+    padding: 25px;
+}
+
+
+.business-content h3 {
+    font-family: "Outfit";
+
+    font-size: 2rem;
+
+    color: white;
+
+    margin-bottom: 15px;
+}
+
+
+.business-content p {
+    color: var(--muted);
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   PHILOSOPHY
+========================================================= */
+
+.philosophy {
+    text-align: center;
+
+    padding: 70px 30px;
+
+    border-radius: var(--radius);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,107,0,0.12),
+            rgba(255,255,255,0.025)
+        );
+}
+
+
+.philosophy blockquote {
+    max-width: 850px;
+
+    margin: auto;
+
+    font-family: "Outfit";
+
+    font-size:
+        clamp(
+            1.7rem,
+            4vw,
+            3rem
+        );
+
+    line-height: 1.2;
+
+    font-weight: 700;
+
+    color: white;
+}
+
+
+.philosophy span {
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   CURRENT FOCUS
+========================================================= */
+
+.focus-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+
+.focus-card {
+    padding: 30px;
+
+    border-radius: var(--radius);
+}
+
+
+.focus-icon {
+    font-size: 1.7rem;
+
+    color: var(--accent);
+
+    margin-bottom: 15px;
+}
+
+
+.focus-card h3 {
+    font-family: "Outfit";
+
+    color: white;
+
+    margin-bottom: 8px;
+}
+
+
+.focus-card p {
+    color: var(--muted);
+
+    font-size: 0.85rem;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
 .contact {
-  background: linear-gradient(135deg, var(--accent), #ff3c00);
-  padding: 60px;
-  text-align: center;
-  border-radius: 20px;
-  color: #000;
+    padding: 70px 30px;
+
+    text-align: center;
+
+    border-radius: var(--radius);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,107,0,0.85),
+            rgba(255,60,0,0.85)
+        );
+
+    color: #050505;
+
+    position: relative;
+
+    overflow: hidden;
 }
+
+
+.contact::before {
+    content: "Λ";
+
+    position: absolute;
+
+    right: 5%;
+
+    top: -100px;
+
+    font-family: "Outfit";
+
+    font-size: 20rem;
+
+    font-weight: 900;
+
+    opacity: 0.08;
+}
+
 
 .contact h2 {
-  font-size: 2rem;
-  margin-bottom: 10px;
+    position: relative;
+
+    font-family: "Outfit";
+
+    font-size:
+        clamp(
+            2rem,
+            5vw,
+            3.5rem
+        );
+
+    line-height: 1;
+
+    margin-bottom: 15px;
 }
 
-.contact a {
-  color: #000;
-  font-weight: 900;
-  text-decoration: none;
-  border-bottom: 2px solid #000;
+
+.contact p {
+    position: relative;
+
+    max-width: 600px;
+
+    margin: auto;
+
+    opacity: 0.7;
 }
 
-/* ANIMATION */
-@keyframes fadeUp {
-  to {
+
+.contact-email {
+    display: inline-block;
+
+    position: relative;
+
+    margin-top: 25px;
+
+    padding: 12px 20px;
+
+    border-radius: 10px;
+
+    background: rgba(0,0,0,0.12);
+
+    color: #050505;
+
+    font-weight: 900;
+
+    text-decoration: none;
+
+    transition: 0.3s;
+}
+
+
+.contact-email:hover {
+    background:
+        rgba(0,0,0,0.2);
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    padding: 60px 0 30px;
+
+    color: var(--dim);
+
+    font-size: 0.75rem;
+}
+
+
+.footer-inner {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding-top: 25px;
+
+    border-top:
+        1px solid rgba(255,255,255,0.07);
+}
+
+
+.footer-logo {
+    font-family: "Outfit";
+
+    font-weight: 900;
+
+    color: white;
+
+    letter-spacing: 2px;
+}
+
+
+.footer-logo span {
+    color: var(--accent);
+}
+
+
+/* =========================================================
+   REVEAL ANIMATION
+========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(35px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+
+.reveal.show {
     opacity: 1;
+
     transform: translateY(0);
-  }
 }
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        position: absolute;
+
+        top: 70px;
+
+        left: 0;
+
+        right: 0;
+
+        padding: 20px;
+
+        flex-direction: column;
+
+        background:
+            rgba(5,5,5,0.95);
+
+        border:
+            1px solid rgba(255,255,255,0.08);
+
+        border-radius: 15px;
+
+        display: none;
+    }
+
+
+    .nav-links.active {
+        display: flex;
+    }
+
+
+    .menu-btn {
+        display: block;
+    }
+
+
+    .about-grid,
+    .business-feature {
+        grid-template-columns: 1fr;
+    }
+
+
+    .ecosystem,
+    .focus-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .education-journey {
+        display: none;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .container {
+        width:
+            min(
+                100% - 25px,
+                1180px
+            );
+    }
+
+
+    section {
+        margin: 90px 0;
+    }
+
+
+    .hero {
+        min-height: 80vh;
+
+        padding-top: 80px;
+    }
+
+
+    .hero h1 {
+        font-size:
+            clamp(
+                3.2rem,
+                16vw,
+                6rem
+            );
+
+        letter-spacing: -3px;
+    }
+
+
+    .skills-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .stats {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+
+    .about-card,
+    .identity-card,
+    .project,
+    .skill-card,
+    .education-card,
+    .focus-card {
+        padding: 24px;
+    }
+
+
+    .business-content {
+        padding: 15px;
+    }
+
+
+    .footer-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+}
+
 </style>
 </head>
 
+
 <body>
+
+<div class="noise"></div>
 
 <div id="progress"></div>
 
+
 <div class="container">
 
-<nav>
-  <div class="logo">Λ CONSORTIUM</div>
-  <div>
-    <a href="#">LinkedIn</a>
-    <a href="#">GitHub</a>
-    <a href="#">Contact</a>
-  </div>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<nav class="glass">
+
+    <div class="logo">
+        <span>Λ</span> CONSORTIUM
+    </div>
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open navigation menu"
+    >
+        ☰
+    </button>
+
+
+    <div
+        class="nav-links"
+        id="navLinks"
+    >
+
+        <a href="#about">
+            About
+        </a>
+
+        <a href="#ecosystem">
+            Projects
+        </a>
+
+        <a href="#experience">
+            Experience
+        </a>
+
+        <a href="#education">
+            Education
+        </a>
+
+        <a href="#skills">
+            Skills
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+    </div>
+
 </nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="badge">SYSTEM BUILDER • ENTREPRENEUR • INNOVATOR</div>
-  <h1>AYANDA ZWANE</h1>
-  <p>
-    I build interconnected systems that merge business logic, human behavior, and artificial intelligence.
-    Focused on designing scalable ecosystems like <strong>MΛIN</strong>, <strong>MIA</strong>, and future Λ Consortium platforms.
-  </p>
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<header class="hero">
+
+    <div class="hero-orb"></div>
+
+
+    <div>
+
+        <div class="badge">
+            Systems Builder · Entrepreneur · Innovator
+        </div>
+
+
+        <h1>
+            AYANDA<br>
+            <span class="accent">
+                ZWANE
+            </span>
+        </h1>
+
+
+        <p class="hero-description">
+
+            I build
+            <strong>
+                business systems, digital products,
+                educational technology and AI-driven ecosystems
+            </strong>
+            designed to solve real-world problems.
+
+            My work sits at the intersection of
+            <strong>
+                business, technology, education and human behavior.
+            </strong>
+
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a
+                href="#ecosystem"
+                class="btn btn-primary"
+            >
+                Explore My Work →
+            </a>
+
+
+            <a
+                href="#contact"
+                class="btn btn-secondary"
+            >
+                Let's Connect
+            </a>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section
+    id="about"
+    class="reveal"
+>
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            01 / About
+        </div>
+
+
+        <h2>
+            More than a job title.
+        </h2>
+
+
+        <p>
+            A multidisciplinary builder working across business,
+            administration, entrepreneurship, education and technology.
+        </p>
+
+    </div>
+
+
+    <div class="about-grid">
+
+
+        <div class="about-card glass">
+
+            <p>
+                I am
+                <strong>
+                    Ayanda Zwane
+                </strong>,
+                an Eswatini-based entrepreneur and systems builder
+                with an academic and professional background spanning
+                business administration, hospitality, commercial marketing,
+                education and technology.
+            </p>
+
+
+            <p>
+                My approach is to look beyond individual tasks and
+                understand how the pieces connect — people, processes,
+                technology, customers, information and business objectives.
+            </p>
+
+
+            <p>
+                That thinking has taken me from administration and
+                manufacturing support to teaching, entrepreneurship
+                and the development of technology platforms such as
+                <strong>
+                    MΛIN
+                </strong>.
+            </p>
+
+
+            <p>
+                I am particularly interested in how
+                <strong>
+                    artificial intelligence can become practical
+                    infrastructure
+                </strong>
+                for businesses, educators and communities rather than
+                simply another software feature.
+            </p>
+
+        </div>
+
+
+        <div class="identity-card glass">
+
+            <div class="identity-symbol">
+                Λ
+            </div>
+
+
+            <div>
+
+                <small>
+                    Builder Philosophy
+                </small>
+
+
+                <h3>
+                    Think in systems.
+                </h3>
+
+
+                <p style="color:#777; margin-top:8px;">
+                    Build with purpose.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="stats">
+
+
+        <div class="stat glass">
+
+            <div class="stat-number">
+                3+
+            </div>
+
+            <div class="stat-label">
+                Years Taiwan Experience
+            </div>
+
+        </div>
+
+
+        <div class="stat glass">
+
+            <div class="stat-number">
+                AI
+            </div>
+
+            <div class="stat-label">
+                Technology Focus
+            </div>
+
+        </div>
+
+
+        <div class="stat glass">
+
+            <div class="stat-number">
+                BBA
+            </div>
+
+            <div class="stat-label">
+                Business Administration
+            </div>
+
+        </div>
+
+
+        <div class="stat glass">
+
+            <div class="stat-number">
+                Λ
+            </div>
+
+            <div class="stat-label">
+                Ecosystem Vision
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ECOSYSTEM PROJECTS
+===================================================== -->
+
+<section
+    id="ecosystem"
+    class="reveal"
+>
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            02 / Ecosystem
+        </div>
+
+
+        <h2>
+            Things I am building.
+        </h2>
+
+
+        <p>
+            Projects built around a common idea:
+            technology should solve meaningful operational
+            and human problems.
+        </p>
+
+    </div>
+
+
+    <div class="ecosystem">
+
+
+        <!-- MΛIN -->
+
+        <article class="project glass">
+
+            <div class="project-number">
+                PROJECT 01
+            </div>
+
+
+            <h3>
+                MΛIN
+            </h3>
+
+
+            <p>
+                Main Intelligent Learning Network —
+                an education technology ecosystem designed
+                to connect students, tutors and educational
+                stakeholders through intelligent digital systems.
+            </p>
+
+
+            <div class="project-footer">
+
+                <span>
+                    Education · AI · EdTech
+                </span>
+
+
+                <span class="status">
+                    Building
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- MIA -->
+
+        <article class="project glass">
+
+            <div class="project-number">
+                PROJECT 02
+            </div>
+
+
+            <h3>
+                MIA
+            </h3>
+
+
+            <p>
+                Mayendzeke's Artificial Intelligence —
+                an AI assistant concept designed to provide
+                contextual intelligence, assistance and
+                automation within the wider Λ ecosystem.
+            </p>
+
+
+            <div class="project-footer">
+
+                <span>
+                    AI · Automation
+                </span>
+
+
+                <span class="status">
+                    Developing
+                </span>
+
+            </div>
+
+        </article>
+
+
+        <!-- BLΛNK -->
+
+        <article class="project glass">
+
+            <div class="project-number">
+                PROJECT 03
+            </div>
+
+
+            <h3>
+                BLΛNK
+            </h3>
+
+
+            <p>
+                A hospitality technology ecosystem concept for
+                restaurants and lodges, combining operational
+                management, POS, digital menus, monitoring,
+                staff tools and business intelligence.
+            </p>
+
+
+            <div class="project-footer">
+
+                <span>
+                    Hospitality · SaaS
+                </span>
+
+
+                <span class="status">
+                    Concept
+                </span>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     ENTREPRENEURSHIP
+===================================================== -->
+
+<section class="reveal">
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            03 / Entrepreneurship
+        </div>
+
+
+        <h2>
+            Building businesses,
+            not just ideas.
+        </h2>
+
+    </div>
+
+
+    <div class="business-feature glass">
+
+
+        <div class="business-brand">
+
+            <h3>
+                Street<span>Vibez</span>
+            </h3>
+
+
+            <p>
+                Mobile Beverage Experience
+            </p>
+
+        </div>
+
+
+        <div class="business-content">
+
+            <div class="eyebrow">
+                Founder · Operator
+            </div>
+
+
+            <h3>
+                Street Vibez
+            </h3>
+
+
+            <p>
+                Street Vibez is an entrepreneurial venture focused
+                on mobile cocktails, mocktails, milkshakes and
+                customer-facing beverage experiences.
+            </p>
+
+
+            <p>
+                Building the business has provided practical
+                experience across product development, customer
+                service, operations, branding, marketing, event
+                participation and day-to-day business execution.
+            </p>
+
+
+            <div class="skill-list">
+
+                <span class="skill">
+                    Entrepreneurship
+                </span>
+
+                <span class="skill">
+                    Operations
+                </span>
+
+                <span class="skill">
+                    Marketing
+                </span>
+
+                <span class="skill">
+                    Customer Experience
+                </span>
+
+                <span class="skill">
+                    Brand Development
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     EXPERIENCE
+===================================================== -->
+
+<section
+    id="experience"
+    class="reveal"
+>
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            04 / Experience
+        </div>
+
+
+        <h2>
+            Experience across
+            different environments.
+        </h2>
+
+
+        <p>
+            My professional journey has moved between
+            administration, manufacturing support, education,
+            entrepreneurship and business operations.
+        </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <!-- COLUMBIA -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                JAN 2022 — MAY 2022
+            </div>
+
+
+            <h3>
+                English Consultant
+            </h3>
+
+
+            <div class="timeline-company">
+                Columbia Consulting Company · Taichung, Taiwan
+            </div>
+
+
+            <p>
+                Supported English learning and communication
+                development while working within a professional
+                consulting and education environment in Taiwan.
+            </p>
+
+        </div>
+
+
+        <!-- MASA MOSA -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                MAR 2022 — JUL 2022
+            </div>
+
+
+            <h3>
+                Substitute Teacher
+            </h3>
+
+
+            <div class="timeline-company">
+                Masa Mosa · Yuanlin, Taiwan
+            </div>
+
+
+            <p>
+                Delivered English lessons, managed classroom
+                activities, communicated with learners and
+                adapted teaching approaches to different
+                learning needs.
+            </p>
+
+        </div>
+
+
+        <!-- VIZION -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                MAR 2019 — OCT 2019
+            </div>
+
+
+            <h3>
+                Assistant Machine Operator
+            </h3>
+
+
+            <div class="timeline-company">
+                Vizion Focus Inc · Zhunan, Taiwan
+            </div>
+
+
+            <p>
+                Worked in a production environment while providing
+                administrative support through documentation,
+                workflow coordination, record handling and
+                operational activities.
+            </p>
+
+        </div>
+
+
+        <!-- TAIWAN EDUCATION -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                2019 — 2023
+            </div>
+
+
+            <h3>
+                Business Administration Student
+            </h3>
+
+
+            <div class="timeline-company">
+                Chung Chou University of Science and Technology · Yuanlin, Taiwan
+            </div>
+
+
+            <p>
+                Studied toward a
+                <strong style="color:white;">
+                    Bachelor of Business Administration
+                </strong>,
+                majoring in Hospitality & Commercial Marketing,
+                while developing practical cross-cultural and
+                professional experience in Taiwan.
+            </p>
+
+        </div>
+
+
+        <!-- ENTREPRENEURSHIP -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                2025 — PRESENT
+            </div>
+
+
+            <h3>
+                Founder & Systems Builder
+            </h3>
+
+
+            <div class="timeline-company">
+                Independent Entrepreneurship · Eswatini
+            </div>
+
+
+            <p>
+                Developing entrepreneurial ventures and technology
+                concepts spanning hospitality, education,
+                artificial intelligence and business systems.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     EDUCATION
+===================================================== -->
+
+<section
+    id="education"
+    class="reveal"
+>
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            05 / Education
+        </div>
+
+
+        <h2>
+            From Eswatini to Ghana,
+            then Taiwan.
+        </h2>
+
+
+        <p>
+            My education has taken me across three countries and
+            multiple learning environments — from my early
+            education in Eswatini to international secondary
+            education in Ghana, followed by university studies
+            in Taiwan.
+        </p>
+
+    </div>
+
+
+    <!-- EDUCATION CARDS -->
+
+    <div class="education-grid">
+
+
+        <!-- PRE-SCHOOL -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                Early Education
+            </div>
+
+
+            <h3>
+                Pre-School
+            </h3>
+
+
+            <div class="school">
+                SOS Hermann Gmeiner Pre-School
+            </div>
+
+
+            <div class="period">
+                Eswatini
+            </div>
+
+
+            <p>
+                Began my education at SOS Hermann Gmeiner
+                Pre-School in Eswatini.
+            </p>
+
+        </div>
+
+
+        <!-- PRIMARY -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                Primary Education
+            </div>
+
+
+            <h3>
+                Primary School
+            </h3>
+
+
+            <div class="school">
+                SOS Hermann Gmeiner Primary School
+            </div>
+
+
+            <div class="period">
+                Eswatini
+            </div>
+
+
+            <p>
+                Completed my primary education at SOS Hermann
+                Gmeiner Primary School in Eswatini, establishing
+                the academic foundation for my later studies.
+            </p>
+
+        </div>
+
+
+        <!-- FORM 1 -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                Secondary Education
+            </div>
+
+
+            <h3>
+                Form 1
+            </h3>
+
+
+            <div class="school">
+                SOS Hermann Gmeiner High School
+            </div>
+
+
+            <div class="period">
+                Mbabane, Eswatini
+            </div>
+
+
+            <p>
+                Continued my secondary education at SOS Hermann
+                Gmeiner High School in Mbabane for Form 1.
+            </p>
+
+        </div>
+
+
+        <!-- FORM 2 / FORM 3 -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                Secondary Education
+            </div>
+
+
+            <h3>
+                Form 2 & Part of Form 3
+            </h3>
+
+
+            <div class="school">
+                Ncabaneni High School
+            </div>
+
+
+            <div class="period">
+                Mankayane, Eswatini
+            </div>
+
+
+            <p>
+                Continued my secondary education at Ncabaneni High
+                School in Mankayane, completing Form 2 and part of
+                Form 3 before moving to Ghana to complete my
+                secondary and high-school education.
+            </p>
+
+        </div>
+
+
+        <!-- GHANA -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                International Secondary Education
+            </div>
+
+
+            <h3>
+                IGCSE
+            </h3>
+
+
+            <div class="school">
+                SOS Hermann Gmeiner International College
+                (SOS HGIC)
+            </div>
+
+
+            <div class="period">
+                Accra, Ghana · 2015 — 2017
+            </div>
+
+
+            <p>
+                Moved to Ghana to complete my secondary and
+                high-school education at SOS Hermann Gmeiner
+                International College (SOS HGIC) in Accra,
+                completing the IGCSE curriculum.
+            </p>
+
+        </div>
+
+
+        <!-- IDM -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                Business Studies
+            </div>
+
+
+            <h3>
+                Business Administration
+            </h3>
+
+
+            <div class="school">
+                IDM · Eswatini
+            </div>
+
+
+            <div class="period">
+                Partial Diploma Studies
+            </div>
+
+
+            <p>
+                Studied Business Administration at IDM, completing
+                one year and one semester of a planned two-year
+                programme before continuing my education
+                internationally.
+            </p>
+
+        </div>
+
+
+        <!-- UNIVERSITY -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                Bachelor's Degree
+            </div>
+
+
+            <h3>
+                Bachelor of Business Administration
+            </h3>
+
+
+            <div class="school">
+                Chung Chou University of Science and Technology
+            </div>
+
+
+            <div class="period">
+                Yuanlin, Taiwan · 2019 — 2023
+            </div>
+
+
+            <p>
+                Completed a
+                <strong style="color:white;">
+                    Bachelor of Business Administration
+                </strong>,
+                majoring in Hospitality & Commercial Marketing.
+                My university experience combined business
+                administration with hospitality, commercial
+                marketing and international exposure.
+            </p>
+
+        </div>
+
+
+        <!-- CONTINUOUS LEARNING -->
+
+        <div class="education-card glass">
+
+            <div class="eyebrow">
+                Continuous Learning
+            </div>
+
+
+            <h3>
+                Technology, AI & Digital Systems
+            </h3>
+
+
+            <div class="school">
+                Independent Development
+            </div>
+
+
+            <div class="period">
+                Ongoing
+            </div>
+
+
+            <p>
+                Continuing to develop practical capabilities in
+                Python, artificial intelligence, automation,
+                web technologies, APIs, digital product development
+                and systems architecture through hands-on projects.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- EDUCATION JOURNEY -->
+
+    <div class="education-journey">
+
+
+        <div class="journey-step">
+
+            <div class="journey-dot"></div>
+
+            <h4>
+                Eswatini
+            </h4>
+
+            <span>
+                Early Education
+            </span>
+
+        </div>
+
+
+        <div class="journey-step">
+
+            <div class="journey-dot"></div>
+
+            <h4>
+                Ghana
+            </h4>
+
+            <span>
+                IGCSE
+            </span>
+
+        </div>
+
+
+        <div class="journey-step">
+
+            <div class="journey-dot"></div>
+
+            <h4>
+                Eswatini
+            </h4>
+
+            <span>
+                Business Studies
+            </span>
+
+        </div>
+
+
+        <div class="journey-step">
+
+            <div class="journey-dot"></div>
+
+            <h4>
+                Taiwan
+            </h4>
+
+            <span>
+                BBA
+            </span>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SKILLS
+===================================================== -->
+
+<section
+    id="skills"
+    class="reveal"
+>
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            06 / Capabilities
+        </div>
+
+
+        <h2>
+            My working toolkit.
+        </h2>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+        <!-- BUSINESS -->
+
+        <div class="skill-card glass">
+
+            <h3>
+                Business & Administration
+            </h3>
+
+
+            <div class="skill-list">
+
+                <span class="skill">
+                    Business Administration
+                </span>
+
+                <span class="skill">
+                    Office Administration
+                </span>
+
+                <span class="skill">
+                    Operations
+                </span>
+
+                <span class="skill">
+                    Workflow Coordination
+                </span>
+
+                <span class="skill">
+                    Documentation
+                </span>
+
+                <span class="skill">
+                    Reporting
+                </span>
+
+                <span class="skill">
+                    Customer Service
+                </span>
+
+                <span class="skill">
+                    Business Communication
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- MARKETING -->
+
+        <div class="skill-card glass">
+
+            <h3>
+                Marketing & Creative
+            </h3>
+
+
+            <div class="skill-list">
+
+                <span class="skill">
+                    Digital Marketing
+                </span>
+
+                <span class="skill">
+                    Social Media
+                </span>
+
+                <span class="skill">
+                    Branding
+                </span>
+
+                <span class="skill">
+                    Canva
+                </span>
+
+                <span class="skill">
+                    Commercial Marketing
+                </span>
+
+                <span class="skill">
+                    Customer Experience
+                </span>
+
+                <span class="skill">
+                    Digital Storytelling
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- TECHNOLOGY -->
+
+        <div class="skill-card glass">
+
+            <h3>
+                Technology & AI
+            </h3>
+
+
+            <div class="skill-list">
+
+                <span class="skill">
+                    Python
+                </span>
+
+                <span class="skill">
+                    HTML
+                </span>
+
+                <span class="skill">
+                    CSS
+                </span>
+
+                <span class="skill">
+                    APIs
+                </span>
+
+                <span class="skill">
+                    AI Applications
+                </span>
+
+                <span class="skill">
+                    Automation
+                </span>
+
+                <span class="skill">
+                    Web Architecture
+                </span>
+
+                <span class="skill">
+                    Digital Products
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- HUMAN -->
+
+        <div class="skill-card glass">
+
+            <h3>
+                Human & Cross-Cultural
+            </h3>
+
+
+            <div class="skill-list">
+
+                <span class="skill">
+                    English Teaching
+                </span>
+
+                <span class="skill">
+                    Cross-Cultural Communication
+                </span>
+
+                <span class="skill">
+                    Presentation
+                </span>
+
+                <span class="skill">
+                    Adaptability
+                </span>
+
+                <span class="skill">
+                    Customer Relations
+                </span>
+
+                <span class="skill">
+                    Team Collaboration
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PHILOSOPHY
+===================================================== -->
+
+<section class="reveal">
+
+    <div class="philosophy glass">
+
+        <div class="eyebrow">
+            Builder Philosophy
+        </div>
+
+
+        <blockquote>
+            "Don't just build a product.
+            <span>
+                Build the system around it.
+            </span>"
+        </blockquote>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CURRENT FOCUS
+===================================================== -->
+
+<section class="reveal">
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            07 / Current Direction
+        </div>
+
+
+        <h2>
+            Where I'm heading.
+        </h2>
+
+    </div>
+
+
+    <div class="focus-grid">
+
+
+        <!-- EDUCATION -->
+
+        <div class="focus-card glass">
+
+            <div class="focus-icon">
+                Λ
+            </div>
+
+
+            <h3>
+                Intelligent Education
+            </h3>
+
+
+            <p>
+                Building MΛIN as an education-focused ecosystem
+                designed around students, tutors, learning data
+                and intelligent digital tools.
+            </p>
+
+        </div>
+
+
+        <!-- AI -->
+
+        <div class="focus-card glass">
+
+            <div class="focus-icon">
+                ◈
+            </div>
+
+
+            <h3>
+                Applied AI
+            </h3>
+
+
+            <p>
+                Exploring practical applications of artificial
+                intelligence for decision support, automation,
+                education and business efficiency.
+            </p>
+
+        </div>
+
+
+        <!-- AFRICA -->
+
+        <div class="focus-card glass">
+
+            <div class="focus-icon">
+                ∞
+            </div>
+
+
+            <h3>
+                African Technology
+            </h3>
+
+
+            <p>
+                Developing ideas with an emphasis on local realities,
+                emerging markets and technology that can be adapted
+                to African business and educational environments.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section
+    id="contact"
+    class="reveal"
+>
+
+    <div class="contact">
+
+
+        <div
+            class="eyebrow"
+            style="color:#050505;"
+        >
+            08 / Contact
+        </div>
+
+
+        <h2>
+            Let's build something intelligent.
+        </h2>
+
+
+        <p>
+            Open to professional opportunities, collaborations,
+            technology projects, entrepreneurship and meaningful
+            conversations around business and AI.
+        </p>
+
+
+        <a
+            class="contact-email"
+            href="mailto:ayandaagustozwane@gmail.com"
+        >
+            ayandaagustozwane@gmail.com
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-inner">
+
+
+        <div class="footer-logo">
+            <span>Λ</span>
+            AYANDA ZWANE
+        </div>
+
+
+        <div>
+            ©
+            <span id="year"></span>
+            Ayanda Zwane.
+            All rights reserved.
+        </div>
+
+
+        <div>
+            Eswatini · Africa
+        </div>
+
+
+    </div>
+
+</footer>
+
+
 </div>
 
-<!-- ABOUT -->
-<section class="reveal">
-  <div class="section-title">About Philosophy</div>
-  <p style="color:#aaa; max-width:800px;">
-    I operate at the intersection of business systems, education, and automation.
-    My work is not isolated projects — it is the construction of a connected ecosystem where each system strengthens the next.
-  </p>
-</section>
 
-<!-- PERSONAL STACK -->
-<section class="reveal">
-  <div class="section-title">Personal Stack</div>
-  <div class="grid">
-
-    <div class="card">
-      <h3>Strategy & Systems</h3>
-      <p>Business modeling, operational design, ecosystem architecture.</p>
-      <span class="tag">Systems Thinking</span>
-      <span class="tag">Strategy</span>
-    </div>
-
-    <div class="card">
-      <h3>Business & Operations</h3>
-      <p>Entrepreneurship, retail operations, customer systems, logistics.</p>
-      <span class="tag">Execution</span>
-      <span class="tag">Operations</span>
-    </div>
-
-    <div class="card">
-      <h3>Digital & Creative</h3>
-      <p>Marketing, branding, UI concepts, digital storytelling.</p>
-      <span class="tag">Marketing</span>
-      <span class="tag">Branding</span>
-    </div>
-
-    <div class="card">
-      <h3>Technology</h3>
-      <p>Python automation, APIs, AI systems, web architecture.</p>
-      <span class="tag">AI</span>
-      <span class="tag">Automation</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="reveal">
-  <div class="section-title">Ecosystem Projects</div>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>MΛIN</h3>
-      <p>An AI-powered educational ecosystem connecting students, tutors, and parents into a unified learning system.</p>
-    </div>
-
-    <div class="card">
-      <h3>MIA</h3>
-      <p>AI assistant designed to support tutors and enhance learning through contextual intelligence.</p>
-    </div>
-
-    <div class="card">
-      <h3>Λ Consortium</h3>
-      <p>Long-term vision to build scalable AI-driven platforms solving education and economic inefficiencies.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section class="reveal">
-  <div class="section-title">Experience</div>
-
-  <div class="grid">
-
-    <div class="card">
-      <h3>Entrepreneurship</h3>
-      <p>Built and operated small business ventures including beverage services and customer-driven operations.</p>
-    </div>
-
-    <div class="card">
-      <h3>Taiwan (Teaching)</h3>
-      <p>3 years teaching English and adapting to cross-cultural education systems.</p>
-    </div>
-
-    <div class="card">
-      <h3>Administration</h3>
-      <p>Office management, workflow coordination, customer operations, and reporting systems.</p>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="reveal">
-  <div class="contact">
-    <h2>Let’s Build Something Intelligent</h2>
-    <p>Open for collaboration, AI systems, and startup development.</p>
-    <br>
-    <a href="mailto:ayandaagustozwane@gmail.com">ayandaagustozwane@gmail.com</a>
-  </div>
-</section>
-
-</div>
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
 
 <script>
 
-// Scroll reveal
-const sections = document.querySelectorAll(".reveal");
+/* =========================================================
+   MOBILE MENU
+========================================================= */
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("show");
+const menuBtn =
+    document.getElementById("menuBtn");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+
+menuBtn.addEventListener(
+    "click",
+    () => {
+
+        navLinks.classList.toggle(
+            "active"
+        );
+
     }
-  });
-}, { threshold: 0.1 });
+);
 
-sections.forEach(section => observer.observe(section));
 
-// Progress bar
-window.onscroll = () => {
-  let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-  let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  let scrolled = (winScroll / height) * 100;
-  document.getElementById("progress").style.width = scrolled + "%";
-};
+document
+    .querySelectorAll(".nav-links a")
+    .forEach(link => {
+
+        link.addEventListener(
+            "click",
+            () => {
+
+                navLinks.classList.remove(
+                    "active"
+                );
+
+            }
+        );
+
+    });
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+
+const observer =
+    new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (
+                    entry.isIntersecting
+                ) {
+
+                    entry.target
+                        .classList
+                        .add("show");
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12
+        }
+
+    );
+
+
+revealElements.forEach(
+    element => {
+
+        observer.observe(
+            element
+        );
+
+    }
+);
+
+
+/* =========================================================
+   SCROLL PROGRESS
+========================================================= */
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        const scrollTop =
+            document.documentElement
+                .scrollTop;
+
+        const scrollHeight =
+            document.documentElement
+                .scrollHeight -
+            document.documentElement
+                .clientHeight;
+
+        const progress =
+            (
+                scrollTop /
+                scrollHeight
+            ) * 100;
+
+        document
+            .getElementById("progress")
+            .style.width =
+            progress + "%";
+
+    }
+);
+
+
+/* =========================================================
+   CURRENT YEAR
+========================================================= */
+
+document
+    .getElementById("year")
+    .textContent =
+    new Date().getFullYear();
+
+
+/* =========================================================
+   ACTIVE NAVIGATION
+========================================================= */
+
+const sections =
+    document.querySelectorAll(
+        "section[id]"
+    );
+
+
+const navItems =
+    document.querySelectorAll(
+        ".nav-links a"
+    );
+
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        let current = "";
+
+
+        sections.forEach(
+            section => {
+
+                const sectionTop =
+                    section.offsetTop -
+                    180;
+
+
+                if (
+                    window.scrollY >=
+                    sectionTop
+                ) {
+
+                    current =
+                        section
+                            .getAttribute(
+                                "id"
+                            );
+
+                }
+
+            }
+        );
+
+
+        navItems.forEach(
+            link => {
+
+                link.style.color = "";
+
+
+                if (
+                    link.getAttribute(
+                        "href"
+                    ) ===
+                    "#" + current
+                ) {
+
+                    link.style.color =
+                        "white";
+
+                }
+
+            }
+        );
+
+    }
+);
 
 </script>
 
